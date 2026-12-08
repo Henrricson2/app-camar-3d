@@ -12,8 +12,8 @@ App Android para fotografiar objetos y espacios, reconstruirlos en 3D por fotogr
 | --- | --- | --- |
 | 0 | Base: módulos, tema Material 3, navegación, CI con APK | Hecho |
 | 1 | Detección del dispositivo (cámaras, ARCore, Depth API, RAM, CPU) | Hecho |
-| — | Núcleo de medidas: unidades, escala, incertidumbre (con pruebas) | Hecho |
-| 2 | Captura guiada con CameraX | Pendiente |
+| — | Núcleo de medidas: unidades, escala, incertidumbre (14 pruebas) | Hecho |
+| 2 | Captura guiada: CameraX, nitidez, luz, duplicados, cobertura por ángulos y alturas, importar de galería | Hecho (umbrales por calibrar en teléfonos reales) |
 | 3 | Calibración ChArUco / regla / manual | Pendiente |
 | 4 | Servidor de reconstrucción (COLMAP 4 + OpenMVS) | Pendiente |
 | 5–9 | Reconstrucción en la app, visor, medición, biblioteca, exportación, modo local | Pendiente |
@@ -39,4 +39,5 @@ core/model/          Modelo puro Kotlin: unidades, escala, medidas, capacidades 
 core/designsystem/   Tema Material 3 claro/oscuro y componentes comunes
 feature/home/        Pantalla de inicio
 feature/device/      Detección real de capacidades del teléfono
+feature/capture/     Cámara guiada y control de calidad de fotos
 ```

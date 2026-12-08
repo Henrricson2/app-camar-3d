@@ -21,6 +21,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.escaner3d.core.designsystem.InDevelopment
 import com.escaner3d.core.designsystem.ThemeMode
+import com.escaner3d.feature.capture.CaptureScreen
 import com.escaner3d.feature.device.DeviceScreen
 import com.escaner3d.feature.home.HomeScreen
 
@@ -72,7 +73,13 @@ fun AppNavigation(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
                 DeviceScreen(themeMode = themeMode, onThemeChange = onThemeChange)
             }
             composable("capture") {
-                InDevelopment("Cámara guiada", "fase 2", "Captura con CameraX, control de nitidez y exposición, y cobertura del objeto por ángulos y alturas.")
+                CaptureScreen(
+                    onBack = { nav.popBackStack() },
+                    onFinish = { nav.navigate("reference") },
+                )
+            }
+            composable("reference") {
+                InDevelopment("Referencia de medida", "fase 3", "Tus fotos quedaron guardadas en el teléfono. El siguiente módulo detectará el tablero ChArUco o la regla para dar la escala real.")
             }
             composable("board") {
                 InDevelopment("Tablero de calibración", "fase 3", "Generará un PDF imprimible con el tablero ChArUco y lo detectará automáticamente en las fotos.")
