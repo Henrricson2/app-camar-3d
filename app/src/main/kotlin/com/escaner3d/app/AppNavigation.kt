@@ -22,6 +22,7 @@ import androidx.navigation.compose.rememberNavController
 import com.escaner3d.core.designsystem.InDevelopment
 import com.escaner3d.core.designsystem.ThemeMode
 import android.net.Uri
+import com.escaner3d.feature.ar.ArMeasureScreen
 import com.escaner3d.feature.capture.CaptureScreen
 import com.escaner3d.feature.capture.ScanSummaryScreen
 import com.escaner3d.feature.device.DeviceScreen
@@ -66,8 +67,10 @@ fun AppNavigation(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
                     onNewScan = { nav.navigate("capture") },
                     onImportGallery = { nav.navigate("capture") },
                     onCalibrationBoard = { nav.navigate("board") },
+                    onArMeasure = { nav.navigate("ar_measure") },
                 )
             }
+            composable("ar_measure") { ArMeasureScreen(onBack = { nav.popBackStack() }) }
             composable(Tab.LIBRARY.route) {
                 InDevelopment("Biblioteca", "fase 8", "Aquí se guardarán tus escaneos con nombre, fecha, miniatura y medidas.")
             }

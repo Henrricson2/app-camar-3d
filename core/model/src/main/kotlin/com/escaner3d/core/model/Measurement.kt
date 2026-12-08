@@ -8,13 +8,20 @@ enum class ScaleMethod(val label: String, val verifiable: Boolean) {
     CALIBRATION_BOARD("Tablero de calibración", true),
     RULER_TWO_POINTS("Regla, dos puntos", true),
     USER_DECLARED("Medida declarada por el usuario", false),
+    ARCORE("Sensores del teléfono (ARCore)", false),
 }
 
 /**
  * Estado de una medida. Una medida solo es [VALIDATED] si la escala viene de una referencia física
  * verificable y su incertidumbre relativa está bajo el umbral.
  */
-enum class MeasurementStatus { VISUAL, DECLARED, VALIDATED, LOW_CONFIDENCE }
+enum class MeasurementStatus(val label: String) {
+    VISUAL("Solo visual"),
+    DECLARED("Escala declarada"),
+    ESTIMATED("Estimada con AR"),
+    VALIDATED("Medida validada"),
+    LOW_CONFIDENCE("Baja confianza"),
+}
 
 /** Escala estimada: milímetros por unidad del modelo y su desviación estándar relativa. */
 data class ScaleEstimate(
@@ -76,6 +83,23 @@ data class Measurement(
                 else -> MeasurementStatus.VALIDATED
             }
             return Measurement(label, d, u95, status)
+        }
+
+        /** Incertidumbre de posición de un punto de ARCore: 5 mm + 1 % de su distancia a la cámara (estimación conservadora, por validar). */
+        fun arPointSigmaMm(distanceToCameraM: Double): Double = 5.0 + 10.0 * distanceToCameraM
+
+        /**
+         * Distancia entre dos puntos en coordenadas del mundo de ARCore (metros).
+         * La escala viene de los sensores, sin referencia física, por eso el estado es [MeasurementStatus.ESTIMATED].
+         */
+        fun arDistance(label: String, a: DoubleArray, b: DoubleArray, camDistA: Double, camDistB: Double): Measurement {
+            val dx = a[0] - b[0]
+            val dy = a[1] - b[1]
+            val dz = a[2] - b[2]
+            val dMm = sqrt(dx * dx + dy * dy + dz * dz) * 1000.0
+            val sa = arPointSigmaMm(camDistA)
+            val sb = arPointSigmaMm(camDistB)
+            return Measurement(label, dMm, 2 * sqrt(sa * sa + sb * sb), MeasurementStatus.ESTIMATED)
         }
     }
 }

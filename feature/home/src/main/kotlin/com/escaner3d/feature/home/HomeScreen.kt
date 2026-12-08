@@ -30,6 +30,7 @@ fun HomeScreen(
     onNewScan: () -> Unit,
     onImportGallery: () -> Unit,
     onCalibrationBoard: () -> Unit,
+    onArMeasure: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -54,6 +55,16 @@ fun HomeScreen(
                 Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(28.dp))
                 Spacer(Modifier.size(12.dp))
                 Text("Nuevo escaneo 3D", style = MaterialTheme.typography.titleLarge)
+            }
+        }
+        androidx.compose.material3.FilledTonalButton(
+            onClick = onArMeasure,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+            shape = MaterialTheme.shapes.large,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("Medir con realidad aumentada", style = MaterialTheme.typography.titleMedium)
+                Text("Toca dos puntos y obtén la distancia", style = MaterialTheme.typography.bodySmall)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -12,8 +12,18 @@ android {
         applicationId = "com.escaner3d.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
+    }
+
+    // Clave de depuración fija (no es secreta): así cada APK nuevo se instala encima del anterior.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("keystore/debug-ci.jks")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
@@ -37,6 +47,7 @@ dependencies {
     implementation(project(":feature:home"))
     implementation(project(":feature:device"))
     implementation(project(":feature:capture"))
+    implementation(project(":feature:ar"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)

@@ -46,4 +46,12 @@ class MeasurementTest {
         val s = ScaleEstimate(ScaleMethod.CALIBRATION_BOARD, 10.0, 0.003, 46)
         assertEquals(MeasurementStatus.LOW_CONFIDENCE, Measurement.distance("Ø", 0.81, s, 0.6).status)
     }
+
+    @Test fun distanciaArCore() {
+        val m = Measurement.arDistance("A-B", doubleArrayOf(0.0, 0.0, -0.5), doubleArrayOf(0.3, 0.4, -0.5), 0.5, 0.5)
+        assertEquals(500.0, m.valueMm, 1e-6)
+        // σp = 5 + 10·0,5 = 10 mm por punto → U95 = 2·√(10² + 10²) ≈ 28,28 mm
+        assertEquals(28.284, m.uncertaintyMm95, 0.01)
+        assertEquals(MeasurementStatus.ESTIMATED, m.status)
+    }
 }
