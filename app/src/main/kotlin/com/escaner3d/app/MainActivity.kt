@@ -18,8 +18,16 @@ class MainActivity : ComponentActivity() {
         setContent {
             var themeMode by remember { mutableStateOf(prefs.themeMode) }
             var onboarded by remember { mutableStateOf(prefs.onboardingDone) }
+            val crashFile = Escaner3DApp.crashFile(application)
+            var crashReport by remember { mutableStateOf(crashFile.takeIf { it.exists() }?.readText()) }
             Escaner3DTheme(themeMode) {
-                if (!onboarded) {
+                val report = crashReport
+                if (report != null) {
+                    CrashReportScreen(report, onContinue = {
+                        crashFile.delete()
+                        crashReport = null
+                    })
+                } else if (!onboarded) {
                     WelcomeScreen(onStart = {
                         prefs.onboardingDone = true
                         onboarded = true
