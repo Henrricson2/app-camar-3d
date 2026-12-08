@@ -36,7 +36,10 @@ data class CaptureUiState(
     val total: Int get() = accepted + imported
     val canFinish: Boolean get() = total >= MIN_PHOTOS
 
-    companion object { const val MIN_PHOTOS = 15 }
+    companion object {
+        const val MIN_PHOTOS = 4
+        const val RECOMMENDED_PHOTOS = 20
+    }
 }
 
 class CaptureViewModel(app: Application) : AndroidViewModel(app) {

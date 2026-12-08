@@ -167,6 +167,12 @@ private fun CaptureContent(vm: CaptureViewModel, onBack: () -> Unit, onFinish: (
                         StatusBadge("${b.label} · $n", if (n > 0) BadgeTone.GOOD else BadgeTone.NEUTRAL, Modifier.weight(1f))
                     }
                 }
+                Text(
+                    if (state.total < CaptureUiState.RECOMMENDED_PHOTOS) "Mínimo ${CaptureUiState.MIN_PHOTOS} fotos. Con ${CaptureUiState.RECOMMENDED_PHOTOS} o más el modelo sale más completo."
+                    else "Buena cantidad de fotos. Toca Listo para continuar.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 if (state.rejected > 0) {
                     Text("${state.rejected} fotos descartadas por calidad", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

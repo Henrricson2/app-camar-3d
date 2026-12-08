@@ -21,7 +21,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.escaner3d.core.designsystem.InDevelopment
 import com.escaner3d.core.designsystem.ThemeMode
+import android.net.Uri
 import com.escaner3d.feature.capture.CaptureScreen
+import com.escaner3d.feature.capture.ScanSummaryScreen
 import com.escaner3d.feature.device.DeviceScreen
 import com.escaner3d.feature.home.HomeScreen
 
@@ -75,11 +77,15 @@ fun AppNavigation(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
             composable("capture") {
                 CaptureScreen(
                     onBack = { nav.popBackStack() },
-                    onFinish = { nav.navigate("reference") },
+                    onFinish = { dir -> nav.navigate("summary?dir=" + Uri.encode(dir)) },
                 )
             }
-            composable("reference") {
-                InDevelopment("Referencia de medida", "fase 3", "Tus fotos quedaron guardadas en el teléfono. El siguiente módulo detectará el tablero ChArUco o la regla para dar la escala real.")
+            composable("summary?dir={dir}") { entry ->
+                ScanSummaryScreen(
+                    sessionDir = entry.arguments?.getString("dir").orEmpty(),
+                    onMorePhotos = { nav.popBackStack() },
+                    onDone = { nav.popBackStack(Tab.HOME.route, inclusive = false) },
+                )
             }
             composable("board") {
                 InDevelopment("Tablero de calibración", "fase 3", "Generará un PDF imprimible con el tablero ChArUco y lo detectará automáticamente en las fotos.")
